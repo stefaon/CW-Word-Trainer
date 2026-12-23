@@ -1,0 +1,6 @@
+radio
+antenne
+morse
+telegraphie
+contact
+balise
