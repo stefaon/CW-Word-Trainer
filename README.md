@@ -1,10 +1,11 @@
 # CW Word Trainer - entraînement à la lecture au son
 
 PRÉREQUIS : Python 3.8 ou plus avec Tkinter.
-
-  Windows : installer Python depuis python.org (Tkinter inclus).
-  macOS   : installer Python depuis python.org (Tkinter inclus, à préférer à celui d'Apple).
-  Linux   : sudo apt install python3-tk espeak-ng pulseaudio-utils   (ou alsa-utils)
+Windows : installer Python depuis python.org (Tkinter inclus).
+MacOS   : installer Python depuis python.org (Tkinter inclus, à préférer à celui d'Apple).
+Linux   : 
+sudo apt install python3-tk espeak-ng pulseaudio-utils
+   (ou alsa-utils)
 
 LANCER AVEC UNE ICÔNE :
   Windows : double-cliquez sur « Creer_raccourci_Windows.vbs » : un raccourci
