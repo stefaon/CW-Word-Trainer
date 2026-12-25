@@ -1,11 +1,11 @@
 #!/bin/bash
 # Lance l'application contenue dans ce paquet .app.
 # Les listes et paramètres modifiables sont dans :
-#   ~/Library/Application Support/CW Word trainer
+#   ~/Library/Application Support/CW Word Practice
 RES="$(cd "$(dirname "$0")/../Resources" && pwd)"
-export CWP_SCRIPT="$RES/app/cw_word_trainer.py"
-export CWP_DATA_DIR="$HOME/Library/Application Support/CW Word trainer"
-LOG="$HOME/Library/Logs/CWWordtrainer.log"
+export CWP_SCRIPT="$RES/app/cw_word_practice.py"
+export CWP_DATA_DIR="$HOME/Library/Application Support/CW Word Practice"
+LOG="$HOME/Library/Logs/CWWordPractice.log"
 mkdir -p "$HOME/Library/Logs" "$CWP_DATA_DIR"
 : > "$LOG"
 
@@ -26,5 +26,5 @@ if [ $STATUS -ne 0 ]; then
 fi
 
 if [ $STATUS -ne 0 ]; then
-    osascript -e 'display dialog "CW Word trainer n'"'"'a pas pu démarrer. Les détails sont dans le fichier ~/Library/Logs/CWWordtrainer.log" buttons {"OK"} default button "OK" with icon caution' >/dev/null 2>&1
+    osascript -e 'display dialog "CW Word Practice n'"'"'a pas pu démarrer. Les détails sont dans le fichier ~/Library/Logs/CWWordPractice.log" buttons {"OK"} default button "OK" with icon caution' >/dev/null 2>&1
 fi

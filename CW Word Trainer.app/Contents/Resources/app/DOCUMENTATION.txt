@@ -1,5 +1,5 @@
 ==============================================================================
- CW WORD TRAINER - DOCUMENTATION D'UTILISATION
+ CW WORD PRACTICE - DOCUMENTATION D'UTILISATION
  Apprentissage de la lecture au son de la télégraphie (CW)
 ==============================================================================
 
@@ -8,7 +8,7 @@ SOMMAIRE
   2.  Installation et prérequis
   3.  Lancer l'application (icône, raccourci)
   4.  Où sont rangés les fichiers
-  5.  L'interface : les onglets
+  5.  L'interface : les trois onglets
   6.  Onglet « Exercice » : déroulement d'un exercice
   7.  Les types d'exercice
   8.  Les listes de mots (format, modification)
@@ -18,37 +18,36 @@ SOMMAIRE
   12. Les scores et l'historique
   13. Raccourcis clavier
   14. Dépannage
+  15. Annexes (alphabet morse, formules, fichier de paramètres)
+
 
 ==============================================================================
  1. PRÉSENTATION
 ==============================================================================
 
-CW Word Trainer vous entraîne à lire la télégraphie au son. L'application joue
+CW Word Practice vous entraîne à lire la télégraphie au son. L'application joue
 un mot (ou un caractère) en morse sans l'afficher ; vous le tapez au clavier, ou
 vous le manipulez vous-même avec une pioche ou une clé double contact, et
 l'application vérifie votre réponse.
 
 Principales fonctions :
-  - 500 mots français courants ;
-  - 500 mots anglais courants ;
-  - abréviations radioamateurs ;
-  - code Q et expressions radioamateurs ;
-  - liste personnalisée ;
-  - indicatifs (générés) ;
-  - Mode apprentissage avec possibilité de sélectionner les caractères à jouer ;
-  - Mode entraînement pour manipuler et lire le résultat à l'écran ;
-  - Vitesse (5 à 40 mots/minute) avec possibilité de faire varier la vitesse 
-    entre chaque mot ;
-  - Mode Farnsworth ;
-  - Tonalité (450 à 1000 Hz) avec possibilité de faire varier la tonalité 
-    entre chaque mot ;
-  - Volumes (indépendant pour le code morse, et la réponse vocale) ;
-  - Réponse vocale (le mot est lu, et son explication si l'option est cochée) ;
-  - Baisse automatique de la vitesse après des échecs répétés ;
-  - Manipulation en morse au clavier ou à la souris (dans l'idéal, avec une 
-    interface USB, et un vrai manipulateur): pioche ou clé double contact 
-    (iambic A ou B) ;
-  - Enregistrement des scores de chaque exercice.
+  - mots français et anglais courants (500 de chaque), abréviations, code Q et
+    expressions radioamateurs, liste personnalisée, indicatifs générés ;
+  - réglage de la vitesse (5 à 40 mots/minute), du mode Farnsworth, de la
+    fréquence de la tonalité (450 à 1000 Hz) et des volumes ;
+  - réponse vocale (le mot est lu, et son explication si vous le souhaitez) ;
+  - baisse automatique de la vitesse après des échecs répétés ;
+  - exercice « Apprentissage » pour travailler des caractères choisis, avec
+    statistiques d'erreurs ;
+  - exercice « Entraînement » pour s'exercer à manipuler (le texte décodé
+    s'affiche à l'écran) ;
+  - manipulation en morse au clavier ou à la souris : pioche ou clé double
+    contact (iambic A ou B) ;
+  - enregistrement des scores de chaque exercice.
+
+L'application fonctionne entièrement en local, sans Internet ni serveur, sur
+Windows, macOS et Linux.
+
 
 ==============================================================================
  2. INSTALLATION ET PRÉREQUIS
@@ -64,7 +63,7 @@ Il faut Python 3.8 ou plus récent, avec Tkinter. Aucune autre bibliothèque.
             - espeak-ng fournit la voix des réponses ;
             - paplay (pulseaudio-utils) ou aplay (alsa-utils) joue le son.
 
-Décompressez l'archive CW_Word_Trainer.zip où vous le souhaitez.
+Décompressez l'archive CW_Word_Practice.zip où vous le souhaitez.
 
 
 ==============================================================================
@@ -73,21 +72,21 @@ Décompressez l'archive CW_Word_Trainer.zip où vous le souhaitez.
 
 WINDOWS
   - Double-cliquez sur « Creer_raccourci_Windows.vbs » : un raccourci « CW Word
-    Trainer », avec son icône, est créé sur le Bureau.
-  - Sans raccourci : double-clic sur « Lancer_CW_Word_Trainer.pyw ».
+    Practice », avec son icône, est créé sur le Bureau.
+  - Sans raccourci : double-clic sur « Lancer_CW_Word_Practice.pyw ».
   - Ne déplacez pas le dossier après avoir créé le raccourci ; sinon relancez
     simplement le script de création.
 
 MACOS
-  - Double-cliquez sur « CW Word Trainer.app » (clic droit > Ouvrir la première
+  - Double-cliquez sur « CW Word Practice.app » (clic droit > Ouvrir la première
     fois). L'application est autonome : vous pouvez la déplacer (dans
     Applications, par exemple) et la glisser dans le Dock.
-  - Variante : « Lancer_CW_Word_Trainer.command » ouvre le Terminal et utilise
+  - Variante : « Lancer_CW_Word_Practice.command » ouvre le Terminal et utilise
     les fichiers du dossier.
   - Si macOS bloque les fichiers téléchargés, dans le Terminal :
-      xattr -dr com.apple.quarantine /chemin/vers/CW_Word_Trainer
+      xattr -dr com.apple.quarantine /chemin/vers/CW_Word_Practice
   - En cas d'échec au démarrage, une fenêtre vous l'indique ; le détail se
-    trouve dans ~/Library/Logs/CWWordTrainer.log
+    trouve dans ~/Library/Logs/CWWordPractice.log
 
 LINUX
   - Lancez « sh installer_lanceur_linux.sh » : un lanceur avec icône est créé
@@ -95,7 +94,7 @@ LINUX
     faites un clic droit sur l'icône du Bureau puis « Autoriser le lancement ».
 
 EN LIGNE DE COMMANDE (tous systèmes)
-      python3 cw_word_trainer.py        (sous Windows : py cw_word_trainer.py)
+      python3 cw_word_practice.py        (sous Windows : py cw_word_practice.py)
 
 
 ==============================================================================
@@ -104,10 +103,10 @@ EN LIGNE DE COMMANDE (tous systèmes)
 
 Dossier des données :
   - Application macOS (.app) :
-        ~/Library/Application Support/CW Word Trainer
+        ~/Library/Application Support/CW Word Practice
     (Finder : menu Aller > Aller au dossier..., puis coller ce chemin)
   - Windows, Linux, ou lancement en ligne de commande / « .command » :
-        le dossier de l'application, à côté de cw_word_trainer.py
+        le dossier de l'application, à côté de cw_word_practice.py
 
 Le bouton « Dossier des listes » (onglet Paramètres) ouvre le dossier « listes ».
 
@@ -123,23 +122,25 @@ Mise à jour de l'application :
   - macOS (.app) : à l'ouverture d'une nouvelle version, les listes fournies sont
     réinstallées si elles ont changé ; votre ancien fichier est conservé sous le
     nom « .bak » (par exemple abreviations.txt.bak). Votre liste personnalisée,
-    vos paramètres et vos scores ne sont jamais écrasés (pour les effacer, il faut 
-    ouvrir le dossier par le bouton dédié et supprimer le fichier scores.csv).
-    
+    vos paramètres et vos scores ne sont jamais écrasés.
   - Windows / Linux : si vous remplacez le dossier de l'application, conservez
     d'abord liste_personnalisee.txt, parametres.json et scores.csv, puis
     recopiez-les dans le nouveau dossier.
 
 
 ==============================================================================
- 5. L'INTERFACE : LES ONGLETS
+ 5. L'INTERFACE : LES TROIS ONGLETS
 ==============================================================================
 
   EXERCICE       (affiché au démarrage) : type d'exercice, boutons, réponse,
                  scores, zone d'entraînement, résultats de l'apprentissage.
   APPRENTISSAGE  : choix des caractères de l'exercice « Apprentissage ».
   PARAMÈTRES     : tous les réglages (vitesse, voix, manipulation...).
-  A PROPOS       : documentation (fichier DOCUMENTATION.txt)
+
+La fenêtre est redimensionnable (plein écran compris) : le contenu se réorganise,
+et chaque onglet défile si l'écran est petit. Les réglages sont enregistrés
+automatiquement dès que vous les modifiez.
+
 
 ==============================================================================
  6. ONGLET « EXERCICE » : DÉROULEMENT D'UN EXERCICE
@@ -155,37 +156,37 @@ Mise à jour de l'application :
     lancer le nouvel exercice.
 
 6.2  Les boutons
-  Démarrer / Arrêter : lance ou arrête l'exercice.
-  Répéter (Ctrl+R) :   rejoue le mot en morse (n'est pas compté comme échec).
-  Solution (Ctrl+S) :  affiche la réponse ; elle est lue à voix haute si la voix
+  Démarrer / Arrêter   lance ou arrête l'exercice.
+  Répéter (Ctrl+R)     rejoue le mot en morse (n'est pas compté comme échec).
+  Solution (Ctrl+S)    affiche la réponse ; elle est lue à voix haute si la voix
                        est active. Compte comme un échec.
-  Quitter :            ferme l'application (le score en cours est enregistré).
-  Remise à zéro :      remet à zéro les compteurs affichés (Trouvés / Échecs).
-  Historique des scores... : affiche les exercices enregistrés (chapitre 12).
-  Ouvrir le dossier des scores : ouvre le dossier qui contient scores.csv.
+  Quitter              ferme l'application (le score en cours est enregistré).
+  Remise à zéro        remet à zéro les compteurs affichés (Trouvés / Échecs).
+  Historique des scores...   affiche les exercices enregistrés (chapitre 12).
 
 6.3  Pour un mot
   1. L'application choisit un mot au hasard dans le type d'exercice sélectionné
-     et le joue en morse, à la vitesse réglée.
-
-  2. Tapez votre réponse dans « Votre réponse » puis appuyez sur Entrée. 
-     Vous pouvez aussi répondre en manipulant en morse (chapitre 11).
-     
+     et le joue en morse, à la vitesse réglée. Le mot n'est pas affiché ; un « ?
+     » s'affiche à la place.
+  2. Tapez votre réponse dans « Votre réponse » (elle s'affiche à l'écran) puis
+     appuyez sur Entrée. Vous pouvez aussi répondre en manipulant en morse
+     (chapitre 11).
   3. Les accents et les majuscules/minuscules n'ont pas d'importance.
-  
   4. Si la réponse est JUSTE : le mot s'affiche en vert (avec son explication
      s'il en a une), la voix le lit, puis l'application attend que vous
-     appuyiez sur Entrée pour passer au mot suivant (selon paramétrage).
-     
+     appuyiez sur Entrée pour passer au mot suivant. (Si « Mot suivant
+     automatique » est coché, le mot suivant est joué tout seul après la
+     temporisation choisie ; Entrée permet d'aller plus vite. Dans ce cas, la
+     réponse est aussi vérifiée automatiquement, sans Entrée, dès que vous avez
+     saisi autant de caractères que la réponse attendue.)
   5. Si la réponse est FAUSSE : le mot est rejoué, jusqu'à ce que vous répondiez
      correctement ou que vous demandiez la solution. Si vous appuyez sur Entrée
      avec une réponse vide, le mot est simplement rejoué.
-     
   6. Au bout de CINQ essais ratés sur un même mot, il est rejoué à une vitesse
      inférieure de 10 %, et ainsi de suite tous les cinq essais ratés, jusqu'à
      un plancher de 5 mots/minute. La vitesse normale revient au mot suivant.
-     
-  7. Si vous demandez la solution, le mot s'affiche en rouge, il est lu.
+  7. Si vous demandez la solution, le mot s'affiche en rouge, il est lu, puis
+     l'application attend Entrée (ou la temporisation) pour le mot suivant.
 
 6.4  Les compteurs
   - Trouvés (vert) : nombre de bonnes réponses.
@@ -194,48 +195,40 @@ Mise à jour de l'application :
   La ligne grise sous les compteurs rappelle la vitesse actuelle (y compris après
   une baisse automatique), la tonalité et le volume.
 
+
 ==============================================================================
  7. LES TYPES D'EXERCICE
 ==============================================================================
 
   Français - 500 mots courants
         Mots tirés de listes/mots_francais.txt. La voix lit le mot normalement.
-        La liste de ces mots est présente et modifiable dans le répertoire liste.
-        PS : j'ai été obligé d'ajouter une fonction pour assurer la prononciation
-        la plus correcte possible des lettres, sans pour autant installer de modules 
-        complémentaires pour la gestion vocale. 
-        Le résultat peut être quelques fois erroné. Si vous voulez absolument régler 
-        finement pour vous ce point, vous pouvez regarder dans le code la fonction 
-        qui gère la prononciation.
-        
+
   Anglais - 500 mots courants
         Mots tirés de listes/mots_anglais.txt. Choisissez une voix anglaise pour
         une bonne prononciation (réglage « Voix des réponses »).
-        La liste de ces mots est présente et modifiable dans le répertoire liste.
 
   Abréviations, code Q, expressions radio
         Entrées de listes/abreviations.txt (QRA, QSL, CQ, 73, QRZ?, CQ TEST...).
         Chaque entrée peut avoir une explication entre parenthèses, affichée à
-        la solution et lue si l'option correspondante est cochée.
-        La liste est présente et modifiable dans le répertoire liste.
+        la solution et lue si l'option correspondante est cochée. La voix ÉPELLE
+        les lettres (« ku, ès, i grec » pour QSY ; « barre de fraction » pour /).
 
   Ma liste personnalisée
         Mots de listes/liste_personnalisee.txt. Le bouton « Éditer ma liste... »
         (onglet Paramètres) ouvre un éditeur intégré.
-        La liste est présente et modifiable dans le répertoire liste.
 
   Indicatifs radioamateurs (générés)
-        Indicatifs aléatoires (une cinquantaine de séries de préfixes de nombreux 
-        pays, parfois suivis de /P ou /M). La voix épelle l'indicatif.
-        Ces indicatifs sont générés par le programme, il n'y a donc pas de liste.
-        Je ne garantis pas que tous les indicatifs seront réalistes...
+        Indicatifs aléatoires et réalistes (une cinquantaine de séries de
+        préfixes de nombreux pays ; parfois suivis de /P ou /M). Aucun fichier
+        n'est nécessaire. La voix épelle l'indicatif.
 
-  Apprentissage : caractères cochés dans l'onglet apprentissage.
+  Apprentissage : caractères cochés ci-dessous
         Un caractère à la fois, tiré parmi ceux cochés dans l'onglet
         Apprentissage (chapitre 10).
 
   Entraînement : manipulation libre (affichage à l'écran)
-        Vous manipulez et le texte décodé s'affiche à l'écran (chapitre 11).
+        Rien n'est joué : vous manipulez et le texte décodé s'affiche à l'écran
+        (chapitre 11).
 
 
 ==============================================================================
@@ -257,73 +250,56 @@ Format : fichier texte (UTF-8), UN MOT PAR LIGNE.
   - Un espace avant un signe de ponctuation est ignoré (« QRZ ? » = « QRZ? »).
   - Les lignes vides sont ignorées, ainsi que celles qui commencent par « # ».
 
-Caractères joués en morse : 
-  - les lettres A à Z ;
-  - les chiffres 0 à 9 ;
-  - les caractères /  .  ,  ?  = 
-  
+Caractères joués en morse : les lettres A à Z, les chiffres 0 à 9 et les signes
+  /  .  ,  ?  =
 Les accents sont ignorés au moment de l'émission (é devient E ; œ devient OE).
 Tout autre caractère est ignoré.
+
+Modifier une liste :
+  - la liste personnalisée : bouton « Éditer ma liste... » (onglet Paramètres),
+    puis « Enregistrer » ;
+  - les autres listes : avec n'importe quel éditeur de texte (bouton « Dossier des
+    listes » pour ouvrir le dossier). Elles sont relues à chaque démarrage d'un
+    exercice.
+
 
 ==============================================================================
  9. ONGLET « PARAMÈTRES » : TOUS LES RÉGLAGES
 ==============================================================================
 
-Les réglages sont enregistrés automatiquement dès que vous les modifiez.
-
 VITESSE ET SON DU MORSE
   Vitesse des caractères (mots/min)   De 5 à 40. Un « mot » = « PARIS » (50
         unités) ; un point dure 1,2 / vitesse secondes.
-        
   Farnsworth : vitesse effective      Case à cocher + curseur (5 à 40). Les
         caractères restent joués à la vitesse ci-dessus, mais les espaces entre
         les lettres et entre les mots sont allongés pour obtenir la vitesse
         effective choisie (toujours inférieure ou égale à la vitesse des
         caractères). Utile pour apprendre à reconnaître chaque lettre « d'un
         bloc » tout en gardant le temps de réfléchir.
-        
   Fréquence de la tonalité (Hz)       De 450 à 1000.
-  
   Volume du morse (%)                 De 0 à 100.
 
 VOIX DES RÉPONSES
   Volume de la voix (%)               De 0 à 100.
-  
   Voix des réponses                   Liste des voix installées sur votre
         système. L'épellation s'adapte à la langue de la voix (français,
         anglais ; pour une autre langue, les lettres sont dites simplement).
-        
   Voix active                         Décochez pour ne plus rien entendre :
         les réponses s'affichent seulement.
-        
   Vitesse de la voix (-10 à +10)      -10 = lent, 0 = normal, +10 = rapide.
-  
   Lire l'explication après le mot     Si coché, la voix lit l'explication
-        (elle est entre parenthèses dans la liste) après le mot.
+        (entre parenthèses dans la liste) après le mot, quand la solution est
+        donnée.
 
 ENCHAÎNEMENT
   Mot suivant automatique             Si coché, plus aucune pression sur Entrée
         n'est nécessaire : la réponse est vérifiée dès qu'elle est complète
         (autant de caractères que la réponse attendue ; Entrée valide aussi une
         réponse plus courte), puis le mot suivant est joué sans appuyer sur
-        Entrée après la temporisation.
-        
-  Temporisation avant le mot suivant  De 0 à 5 secondes. Le délai commence après
-       la fin de la lecture vocale. Entrée permet toujours de passer au mot suivant
-       plus tôt.
-
-VARIATIONS ALÉATOIRES ENTRE LES MOTS
-  Variations de tonalité               Si coché, la fréquence de la tonalité varie
-        au hasard à chaque nouveau mot, de plus ou moins le nombre de hertz réglé
-        (0 à 300 Hz), autour de la fréquence choisie.
-        
-  Variations de la vitesse             Si coché, la vitesse varie au hasard à
-        chaque nouveau mot, de plus ou moins le pourcentage réglé (0 à 50 %),
-        autour de la vitesse choisie (la vitesse effective Farnsworth suit la
-        même proportion).
-        
-  Le même mot rejoué (Répéter, réponse fausse) garde sa tonalité et sa vitesse.
-  La ligne en gris de l'onglet Exercice affiche les valeurs en cours.
+        Entrée, après la temporisation.
+  Temporisation avant le mot suivant  De 0 à 5 secondes, par pas de 0,1 s. Le
+        délai commence après la fin de la lecture vocale. Entrée permet toujours
+        de passer au mot suivant plus tôt.
 
 TYPE D'EXERCICE ET LISTES
   Type d'exercice                     Voir le chapitre 7.
@@ -347,15 +323,15 @@ vont plus vite ; les trois derniers cochent ou décochent leur groupe.
 
 Utilisation :
   1. Cochez les caractères à travailler.
-  2. Dans l'onglet Exercice, choisissez le type « Apprentissage », puis « Démarrer ».
-  3. Un caractère est joué ; vous le tapez ou le manipulez en morse.
+  2. Dans l'onglet Exercice, choisissez le type « Apprentissage : caractères
+     cochés ci-dessous », puis « Démarrer ».
+  3. Un caractère est joué ; vous le tapez (ou le manipulez en morse).
 
 Case « Valider avec Entrée » :
   - cochée : vous tapez le caractère, puis Entrée valide la réponse ;
   - décochée : la réponse est vérifiée dès que le caractère est saisi (sans
     Entrée). Une fausse réponse rejoue le caractère. Un caractère inutilisable en
     morse est ignoré, sans compter d'erreur.
-    
   Si « Mot suivant automatique » est coché, la vérification est immédiate quel que
   soit ce réglage. Le passage au caractère suivant est commandé par « Mot suivant
   automatique ».
@@ -372,6 +348,9 @@ Exercice) : pour chaque caractère travaillé, le nombre d'erreurs, le nombre de
 bonnes réponses, le pourcentage d'erreurs et de bonnes réponses. Il est trié du
 caractère le plus raté au moins raté. Les statistiques repartent de zéro à chaque
 « Démarrer ».
+
+La répartition des cases s'adapte à la largeur de la fenêtre.
+
 
 ==============================================================================
  11. MANIPULER EN MORSE (PIOCHE, CLÉ DOUBLE CONTACT)
@@ -392,15 +371,12 @@ caractère le plus raté au moins raté. Les statistiques repartent de zéro à 
 11.2  Les deux modes
   PIOCHE        Un seul contact. Un appui court donne un point, un appui plus long
                 (plus de 2 unités) un trait.
-                
   CLÉ DOUBLE    Un contact « point » et un contact « trait ». La clé génère
   CONTACT       elle-même les éléments à la vitesse de manipulation : point = 1
                 unité, trait = 3 unités, séparés d'une unité. En pressant les deux
                 contacts ensemble, les éléments alternent (iambic).
-                
     Iambic A    L'alternance s'arrête au relâchement des contacts (seul l'état
                 des contacts à la fin de l'élément compte).
-                
     Iambic B    Si le contact opposé a été touché pendant l'élément en cours, un
                 élément supplémentaire est ajouté au relâchement.
 
@@ -411,19 +387,14 @@ caractère le plus raté au moins raté. Les statistiques repartent de zéro à 
 
 11.4  Réglages (onglet Paramètres, « Manipulation en morse »)
   - Pioche / Clé double contact et Iambic A / Iambic B ;
-  
   - Vitesse de manipulation (5 à 40 mots/min) : sert à reconnaître points et
     traits (pioche) et à cadencer la clé double contact ;
-    
   - Tonalité de retour : le son que vous entendez en manipulant (à la fréquence
     et au volume du morse) ;
-    
   - Méthode de la tonalité de retour (Windows) : voir le paragraphe 11.7 ;
-  
   - Bouton « Tester la tonalité de retour » : joue un son long puis point, trait,
     point, trait, pour juger le son sans lancer d'exercice. Il indique la méthode
     utilisée ;
-    
   - Valider automatiquement la réponse après un silence : en réponse par la
     manipulation, environ 1,5 s de silence valident la réponse (davantage aux
     très basses vitesses). Entrée fonctionne toujours. Dans l'exercice
@@ -432,19 +403,15 @@ caractère le plus raté au moins raté. Les statistiques repartent de zéro à 
 11.5  Choisir la touche ou le bouton de chaque contact
   1. Cliquez sur « Choisir la touche ou le bouton... » en face de « Pioche »,
      « Contact point » ou « Contact trait ».
-     
   2. Appuyez sur la touche du clavier ou le bouton de la souris voulu : il est
      enregistré et son nom s'affiche. Échap annule.
-     
   3. La touche Entrée est refusée (elle sert à valider).
-  
   4. Si vous donnez à « trait » la touche déjà utilisée pour « point », l'ancienne
      affectation est effacée.
-     
   Par défaut : barre d'espace (pioche), flèche gauche (point), flèche droite
   (trait).
-  Conseil : évitez les boutons de la souris et le Ctrl (utilisé pour les  raccourci
-  clavier).
+  Conseil : évitez le clic gauche de la souris (il sert aussi à utiliser
+  l'interface).
 
 11.6  Particularités de macOS
   Les touches sont repérées par leur code matériel et relevées directement auprès
@@ -476,13 +443,14 @@ caractère le plus raté au moins raté. Les statistiques repartent de zéro à 
     de l'Entraînement indique la méthode réellement utilisée).
 
   Linux : la tonalité de retour passe par un lecteur externe (paplay, aplay...) :
-  un léger retard au démarrage du son est possible.
+  un léger retard au démarrage du son est normal ; il n'affecte pas le décodage.
 
 11.8  Vérifier votre clé : la ligne « Contacts »
   En « Entraînement », une ligne « Contacts » indique en temps réel l'état de
   chaque contact (enfoncé / relâché), le dernier événement reçu et le mode de la
   tonalité. Sous macOS, une ligne « Relevé système » montre ce que le système
   détecte. Utilisez-les pour vérifier que vos deux contacts sont bien reconnus.
+
 
 ==============================================================================
  12. LES SCORES ET L'HISTORIQUE
@@ -499,9 +467,6 @@ Colonnes :
   Date | Durée (hh:mm:ss) | Type d'exercice | Caractères de l'exercice |
   Caractères corrects | Caractères incorrects | Taux de réussite
 
-Actuellement, les scores sont comptabilisés en caractère, je verrai plus tard à 
-améliorer ce point pour compter des mots et non des caractères.
-
 Calcul : chaque essai (réponse tapée ou manipulée, ou solution demandée) est
 comparé au mot caractère par caractère.
   - un essai tapé compte ses caractères corrects et ses caractères incorrects ;
@@ -511,6 +476,7 @@ comparé au mot caractère par caractère.
 
 Le bouton « Historique des scores... » (onglet Exercice) affiche le fichier, le
 plus récent en premier, et indique son emplacement.
+
 
 ==============================================================================
  13. RACCOURCIS CLAVIER
@@ -522,10 +488,11 @@ plus récent en premier, et indique son emplacement.
   Ctrl+S     Afficher la solution
   Ctrl+N     Passer au mot suivant sans réponse (non compté)
 
-(Sous macOS, utilisez la touche "Control", pas "Command".)
+(Sous macOS, utilisez la touche Contrôle, pas Command.)
+
 
 ==============================================================================
- 14. PROBLEMES POSSIBLES
+ 14. DÉPANNAGE
 ==============================================================================
 
 Aucun son (Linux)
@@ -542,29 +509,26 @@ Mauvaise prononciation des mots anglais
 
 macOS : l'application ne démarre pas en double-clic
   - Clic droit > Ouvrir la première fois.
-  - Consultez ~/Library/Logs/CWWordTrainer.log
-  - Essayez « Lancer_CW_Word_Trainer.command ».
-  - Retirez le programme de la quarantaine : 
-  xattr -dr com.apple.quarantine /chemin/vers/le/dossier
+  - Consultez ~/Library/Logs/CWWordPractice.log
+  - Essayez « Lancer_CW_Word_Practice.command ».
+  - Retirez la quarantaine : xattr -dr com.apple.quarantine /chemin/vers/le/dossier
 
 Un contact de la clé n'est pas détecté
   - Dans l'onglet Exercice, choisissez « Entraînement », cliquez sur Démarrer
     et regardez la ligne « Contacts » : les deux contacts doivent passer à
     « ENFONCÉ » quand vous les pressez.
-  - Sous macOS, la fenêtre de l'application doit être active.
+  - Sous macOS, la fenêtre doit être active.
   - Réaffectez la touche avec « Choisir la touche ou le bouton... ».
-  - Évitez la souris.
+  - Évitez le clic gauche de la souris.
 
 La clé répète un élément sans s'arrêter
   La touche est restée « enfoncée » pour le système. Réaffectez une autre touche
-  (évitez les touches mortes, l'accent circonflexe par exemple, car une fois 
-  enfoncé, il reste enfoncé en attendant la touche suivante).
+  (évitez les touches mortes sous Windows et Linux).
 
 Le son de la tonalité de retour est en retard (macOS non concerné)
-  Sous Linux, c'est possible (lecteur externe). 
-  Sous Windows, choisissez la méthode « Continue, faible latence » ou « Simple ».
-  Vous pouvez aussi décocher « Tonalité de retour » si elle vous gêne mais vous 
-  n'aurez plus le retour audio de votre manipulation par l'ordinateur.
+  Sous Linux, c'est normal (lecteur externe). Sous Windows, choisissez la méthode
+  « Continue, faible latence » ou « Simple ». Vous pouvez aussi décocher
+  « Tonalité de retour » si elle vous gêne.
 
 Windows : la tonalité de retour est saturée, grésillante ou hachée
   Dans Paramètres > Manipulation en morse, changez la « Méthode de la tonalité de
@@ -574,8 +538,46 @@ Windows : la tonalité de retour est saturée, grésillante ou hachée
 
 Les réglages semblent perdus
   Ils sont dans parametres.json, dans le dossier des données (chapitre 4). Sous
-  macOS, l'application (.app) et « Lancer_CW_Word_Trainer.command » n'utilisent
+  macOS, l'application (.app) et « Lancer_CW_Word_Practice.command » n'utilisent
   pas le même dossier.
+
+
+==============================================================================
+ 15. ANNEXES
+==============================================================================
+
+15.1  Alphabet morse utilisé
+  A .-     B -...   C -.-.   D -..    E .      F ..-.   G --.
+  H ....   I ..     J .---   K -.-    L .-..   M --      N -.
+  O ---    P .--.   Q --.-   R .-.    S ...    T -       U ..-
+  V ...-   W .--    X -..-   Y -.--   Z --..
+  0 -----  1 .----  2 ..---  3 ...--  4 ....-  5 .....
+  6 -....  7 --...  8 ---..  9 ----.
+  /  -..-.     .  .-.-.-    ,  --..--    ?  ..--..    =  -...-
+
+15.2  Durées (méthode PARIS)
+  Point = 1 unité ; trait = 3 unités ; espace entre éléments = 1 unité ; entre
+  lettres = 3 unités ; entre mots = 7 unités. Unité = 1,2 / vitesse (mots/min)
+  secondes. Exemple : à 20 mots/min, une unité dure 0,06 s.
+
+15.3  Farnsworth
+  Avec une vitesse de caractères c et une vitesse effective e (e < c), l'unité
+  des espaces entre lettres et entre mots devient :
+      (60 / e - 37,2 / c) / 19   secondes
+  Les espaces entre lettres valent 3 de ces unités, ceux entre mots 7.
+
+15.4  Réduction de vitesse après des échecs
+  Tous les cinq essais ratés sur un même mot : vitesse × 0,9 (arrondie au
+  dixième), plancher 5 mots/min. En mode Farnsworth, la vitesse effective est
+  réduite de la même façon.
+
+15.5  Fichier de paramètres (parametres.json)
+  speed, farnsworth, effective, freq, volume, voice, voice_on, voice_rate,
+  voice_volume, read_explanation, auto_next, auto_delay, learn_chars,
+  learn_enter, morse_in, key_mode (straight / paddle), iambic (A / B),
+  key_speed, key_straight, key_dit, key_dah, sidetone, sidetone_mode (simple /
+  cont_fast / cont_mid / cont_safe), morse_autovalidate, list.
+  Le fichier peut être supprimé : l'application recrée les valeurs par défaut.
 
 ==============================================================================
  FIN DE LA DOCUMENTATION

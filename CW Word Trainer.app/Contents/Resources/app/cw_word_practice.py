@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-CW Word Trainer - entrainement à la lecture au son de la télégraphie (CW).
+CW Word Practice - entrainement à la lecture au son de la télégraphie (CW).
 
 Fonctionne en local (Windows, macOS, Linux), sans Internet ni serveur,
 et sans aucune bibliothèque externe : uniquement Python 3.8+ avec Tkinter.
@@ -47,8 +47,8 @@ SYSTEM = platform.system()          # "Windows", "Darwin" ou "Linux"
 if SYSTEM == "Windows":
     import winsound
 
-APP_NAME = "CW Word Trainer"
-APP_VERSION = "V1.1.0"
+APP_NAME = "CW Word Practice"
+APP_VERSION = "V1.1.1"
 BASE_DIR = os.path.dirname(os.path.abspath(
     sys.executable if getattr(sys, "frozen", False) else __file__))
 # Dossier des données modifiables (listes, paramètres). Par défaut : le dossier
@@ -70,7 +70,7 @@ LISTS = [
     ("abbr", "Abréviations, code Q, expressions radio", "abreviations.txt", True),
     ("perso", "Ma liste personnalisée", "liste_personnalisee.txt", False),
     ("calls", "Indicatifs radioamateurs (générés)", None, True),
-    ("learn", "Apprentissage : caractères (voir onglet Apprentissage)", None, True),
+    ("learn", "Apprentissage : caractères cochés ci-dessous", None, True),
     ("training", "Entraînement : manipulation libre (affichage à l'écran)", None, False),
 ]
 LIST_BY_KEY = {k: (label, fname, spell) for k, label, fname, spell in LISTS}
@@ -689,7 +689,7 @@ KEYCODE_NAMES = {
 # Touches modificatrices : le relevé « par code » ne distingue pas gauche et droite ;
 # on utilise donc les indicateurs propres à chaque touche (NX_DEVICE*KEYMASK).
 MODCODE_BITS = {59: 0x1, 62: 0x2000, 56: 0x2, 60: 0x4, 58: 0x20, 61: 0x40,
-                55: 0x8, 54: 0x10, 57: 0x10000, 63: 0x800000}
+                55: 0x8, 54: 0x10, 57: 0x10000}
 # noms de touches modificatrices de Tk -> code matériel
 KEYSYM_CODES = {"Control_L": 59, "Control_R": 62, "Shift_L": 56, "Shift_R": 60,
                 "Alt_L": 58, "Alt_R": 61, "Meta_L": 55, "Meta_R": 54}
@@ -1799,7 +1799,7 @@ class App:
                         variable=self.v_readexpl, command=self.on_change
                         ).grid(row=8, column=0, columnspan=3, sticky="w", pady=2)
 
-        ttk.Checkbutton(pf, text="Mot suivant automatique (sans validation par entrée)",
+        ttk.Checkbutton(pf, text="Mot suivant automatique",
                         variable=self.v_auto, command=self.on_change
                         ).grid(row=9, column=0, columnspan=3, sticky="w", pady=2)
         ttk.Label(pf, text="Temporisation (secondes)").grid(
@@ -1922,7 +1922,7 @@ class App:
                 self.learn_vars[c] = v
                 self.learn_checks[c] = ttk.Checkbutton(area, text=c, variable=v, width=3, command=self.on_learn_change)
         self.v_learn_enter = tk.BooleanVar(value=self.s["learn_enter"])
-        ttk.Checkbutton(lf, text="Appuyer sur entrée pour la réponse ?", variable=self.v_learn_enter, command=self.on_change).pack(anchor="w", pady=(6, 0))
+        ttk.Checkbutton(lf, text="Valider avec Entrée ?", variable=self.v_learn_enter, command=self.on_change).pack(anchor="w", pady=(6, 0))
         bar = ttk.Frame(lf)
         bar.pack(anchor="w", pady=(6, 0))
         ttk.Button(bar, text="Tout cocher", command=lambda: self.set_learn(LEARN_CHARS, True)).pack(side="left", padx=2)
@@ -2293,6 +2293,9 @@ class App:
     def start_capture(self, role):
         self.capture = role
         self._snap = None
+        self._fn_wait = 0
+        self._last_keysym = None
+        self.root.focus_set()
         self.lbl_key[role].config(
             text="Appuyez sur la touche ou le bouton de la souris à utiliser (Échap : annuler)…")
 
@@ -2312,9 +2315,13 @@ class App:
             other = {"dit": "dah", "dah": "dit"}.get(role)
             if other and same_key(self.s["key_" + other], kid):
                 self.s["key_" + other] = ""
-            self.s["key_" + role] = kid
             if code and ":touche n° " in kid:
-                self.label_wait = (role, int(code), time.time())
+                last = getattr(self, "_last_keysym", None)
+                if last and time.time() - last[1] < 0.5:
+                    kid = "kc:%s:touche « %s »" % (code, last[0])
+                else:
+                    self.label_wait = (role, int(code), time.time())
+            self.s["key_" + role] = kid
             save_settings(self.s)
         self.refresh_key_labels()
 
@@ -2364,6 +2371,7 @@ class App:
 
     def on_kd(self, e):
         self._raw("touche « %s » enfoncée" % e.keysym)
+        self._last_keysym = (e.keysym, time.time())
         self._relabel(e.keysym)
         if self._swallow():
             return "break"
@@ -2431,7 +2439,12 @@ class App:
             return
         new_keys, new_buttons = keys - snap[1], buttons - snap[0]
         if new_keys:
-            self._assign(self._kc_kid(min(new_keys)))
+            real = new_keys - {63}              # « fn » accompagne les flèches : la vraie touche prime
+            if not real and self._fn_wait < 25:
+                self._fn_wait += 1              # « fn » seul : attendre un peu la vraie touche
+                self._snap = snap
+                return
+            self._assign(self._kc_kid(min(real or new_keys)))
         elif new_buttons:
             self._assign("mouse:%d" % min(new_buttons))
 
@@ -3098,7 +3111,7 @@ def main():
     if SYSTEM == "Windows":
         try:   # la barre des tâches utilise alors l'icône de l'application
             import ctypes
-            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("CWWordTrainer.App")
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("CWWordPractice.App")
         except Exception:
             pass
     root = tk.Tk()
