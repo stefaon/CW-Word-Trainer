@@ -48,7 +48,7 @@ if SYSTEM == "Windows":
     import winsound
 
 APP_NAME = "CW Word Trainer"
-APP_VERSION = "V1.1"
+APP_VERSION = "V1.1.2"
 BASE_DIR = os.path.dirname(os.path.abspath(
     sys.executable if getattr(sys, "frozen", False) else __file__))
 # Dossier des données modifiables (listes, paramètres). Par défaut : le dossier
