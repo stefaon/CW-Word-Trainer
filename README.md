@@ -15,12 +15,10 @@ LANCER AVEC UNE ICÔNE :
   macOS   : double-cliquez sur « CW Word Trainer.app » (clic droit > Ouvrir pour 
             la première fois).
             L'application .app est autonome : vous pouvez la déplacer
-            (dans Applications, par exemple) et la glisser dans le Dock.
-            
+            (dans Applications, par exemple) et la glisser dans le Dock.    
             Ses listes et paramètres sont dans :
               ~/Library/Application Support/CW Word Trainer
             (bouton « Dossier des listes » dans l'application).
-            
             En cas de problème, le détail est dans ~/Library/Logs/CWWordTrainer.log
             Variante : « Lancer_CW_Word_Trainer.command » ouvre le Terminal et
             utilise les fichiers de ce dossier.
